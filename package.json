@@ -12,8 +12,7 @@
   "dependencies": {
     "@mikro-orm/cli": "^7.0.1",
     "@mikro-orm/core": "^7.0.1",
-    "@mikro-orm/sqlite": "^7.0.1",
-    "tsafe": "^1.8.12"
+    "@mikro-orm/sqlite": "^7.0.1"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
