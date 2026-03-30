@@ -10,9 +10,9 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "@mikro-orm/cli": "^7.0.1",
-    "@mikro-orm/core": "^7.0.1",
-    "@mikro-orm/sqlite": "^7.0.1"
+    "@mikro-orm/cli": "^7.0.6",
+    "@mikro-orm/core": "^7.0.6",
+    "@mikro-orm/sqlite": "^7.0.6"
   },
   "devDependencies": {
     "typescript": "^5.9.3"

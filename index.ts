@@ -9,16 +9,18 @@ const orm = await MikroORM.init({
   entities: [VerifyListEntry, LatestCallToNumber, EarliestCallToNumber],
 });
 
-const data = await orm.em.findOneOrFail(VerifyListEntry, 1, {
-  populate: ["earliestCallToNumber", "latestCallToNumber"],
+const kysely = orm.em.getKysely({
+  tableNamingStrategy: "entity",
+  columnNamingStrategy: "property",
+  processOnCreateHooks: true,
+  processOnUpdateHooks: true,
+  convertValues: true,
 });
 
-// This date is nullable, and you can see that if we try to access it
-// without a null check, we get a type error.
-data.standardNullable.toISOString();
+// Selecting from an entity that was exported
+// directly from defineEntity works...
+kysely.selectFrom("EarliestCallToNumber");
 
-// But no type error here when we use $type,
-data.earliestCallToNumber.callTime;
-
-// or when we use .nullable()!
-data.latestCallToNumber.callTime;
+// but it won't work if you use a class that extends the entity
+// (see type error)
+kysely.selectFrom("VerifyListEntry");
